@@ -517,9 +517,54 @@ html:not(.sticky) .hwrap{min-height:165vh}
 .stats .col{margin-left:calc(50% + 24px);padding-right:var(--L)}
 }
 @media(max-width:900px),(orientation:portrait){.hero{padding-bottom:max(72px,68vw)}.hero-t>p{max-width:none}}
-@media(min-width:901px) and (orientation:landscape){.hero-t>p{max-width:27em!important}}
+@media(min-width:901px) and (orientation:landscape){.hero-t>p{max-width:30em!important;text-wrap:balance}}
 html[lang=th] .stats .big{font-size:clamp(1.8rem,3.7vw,3.3rem);line-height:1.2}
 @media(max-width:900px),(orientation:portrait){html[lang=th] .stats .big{font-size:clamp(1.9rem,9vw,3rem)}}
+.cx{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:36px}
+.ct{position:relative;min-height:310px;cursor:pointer;border-radius:10px}.ct:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.ci{position:absolute;inset:0;background:#fff;border:2px solid var(--c);border-radius:8px;padding:22px 20px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.ci b{color:var(--navy);font-size:1.1rem}.ci p{color:var(--muted);font-size:.93rem;line-height:1.6}
+.cd{position:absolute;inset:0;display:flex;perspective:1100px;pointer-events:none}
+.cd i{flex:1;background:repeating-linear-gradient(90deg,rgba(0,0,0,.16) 0 3px,transparent 3px 15px),var(--c);box-shadow:inset 0 0 0 3px rgba(0,0,0,.18);transition:transform 1s cubic-bezier(.7,0,.2,1);backface-visibility:hidden}
+.cd .dl{transform-origin:left center;border-radius:8px 0 0 8px}.cd .dr{transform-origin:right center;border-radius:0 8px 8px 0}
+.ct.open .dl{transform:rotateY(-100deg)}.ct.open .dr{transform:rotateY(100deg)}
+.cl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;text-align:center;pointer-events:none;transition:opacity .4s}
+.cl span{font-size:2.6rem;font-weight:800;line-height:1}.cl strong{font-size:1.1rem;padding:0 16px;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.cl small{position:absolute;top:12px;left:14px;font:500 .68rem ui-monospace,Menlo,monospace;letter-spacing:.08em;opacity:.85}
+.ct.open .cl{opacity:0}
+.cnote{text-align:center;color:var(--muted);font-size:.9rem;margin-top:26px}
+@media(max-width:1000px){.cx{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.cx{grid-template-columns:1fr}.ct{min-height:250px}}
+@media(prefers-reduced-motion:reduce){.cd i,.cl{transition:none}}
+.ci::before{content:"";position:absolute;left:-2px;right:-2px;top:-2px;height:9px;background:var(--c);border-radius:8px 8px 0 0}
+.cyc{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:64px;align-items:center;margin-top:40px}
+.ring{position:relative;width:100%;max-width:420px;aspect-ratio:1;margin:0 auto}.ring::before{content:"";position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle,#fff,#eef5fc)}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}.ring path{fill:none;stroke-linecap:round}.ring .trk{stroke:#d6e3f1;stroke-width:3;stroke-dasharray:6 8}
+.ring .pg{stroke:var(--brand);stroke-width:4;stroke-dasharray:707;stroke-dashoffset:707;transition:stroke-dashoffset .7s var(--ease)}
+.rc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;color:var(--muted)}
+.rc small{font-size:.85rem;letter-spacing:.06em}.rc b{font-size:clamp(3rem,9vw,4.4rem);line-height:1.05;font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}.rc i{font-style:normal;font-size:.9rem}
+.nd{position:absolute;width:clamp(44px,13%,56px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--brand);background:#fff;color:var(--brand);font-family:inherit;font-weight:800;font-size:1rem;line-height:1;cursor:pointer;transition:background .3s,color .3s,box-shadow .3s}
+.nd.done{background:#e3effa}.nd.on{background:var(--brand);color:#fff;box-shadow:0 0 0 6px rgba(15,100,168,.15)}.nd:focus-visible,.cr:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.crs{display:grid;gap:14px}
+.cr{display:flex;gap:20px;align-items:flex-start;padding:20px 24px;background:#fff;border:1px solid #dbe8f5;border-left:4px solid #dbe8f5;border-radius:16px;cursor:pointer;transition:border-color .3s,background .3s,box-shadow .3s}
+.cr .n{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#e3effa;color:var(--brand);font-weight:800;transition:background .3s,color .3s}
+.cr h3{font-size:1.08rem;color:var(--navy);margin-bottom:4px}.cr p{color:var(--muted);font-size:.95rem;line-height:1.65}
+.cr.on{border-left-color:var(--brand);background:#f5f9fd;box-shadow:0 10px 30px rgba(15,100,168,.08)}.cr.on .n{background:var(--brand);color:#fff}
+@media(max-width:900px){.cyc{grid-template-columns:1fr;gap:32px}.ring{max-width:320px}}
+@media(prefers-reduced-motion:reduce){.ring .pg,.nd,.cr,.cr .n{transition:none}}
+.cyc{align-items:center}.cyc .crs{grid-column:2;grid-row:1/3}
+.rh{grid-column:1;text-align:center;color:var(--muted);font-size:.92rem;margin-top:-18px}
+.cr{display:none;cursor:default;padding:34px 32px;gap:24px;min-height:190px;align-items:center}
+.cr.on{display:flex;animation:crpop .6s cubic-bezier(.34,1.56,.64,1)}
+.cr .n{width:56px;height:56px;border-radius:16px;font-size:1.15rem}.cr h3{font-size:1.4rem;margin-bottom:8px}.cr p{font-size:1.05rem}
+.nd:active{transform:translate(-50%,-50%) scale(.94)}
+@keyframes crpop{0%{opacity:0;transform:translateY(16px) scale(.9)}60%{opacity:1;transform:translateY(-3px) scale(1.03)}100%{opacity:1;transform:none}}
+@media(max-width:900px){.cyc .crs,.rh{grid-column:1;grid-row:auto}.rh{order:1;margin-top:-12px}.cyc .crs{order:2}.cr{padding:24px 20px;gap:16px;min-height:0}.cr h3{font-size:1.2rem}}
+@media(prefers-reduced-motion:reduce){.cr.on{animation:none}}
+.ncn{display:grid;grid-template-columns:repeat(3,1fr);background:linear-gradient(135deg,#053b63,#0f64a8);border-radius:24px;overflow:hidden;margin-bottom:22px;color:#fff}
+.nc{padding:34px 32px}.nc+.nc{border-left:1px solid rgba(255,255,255,.18)}
+.nc .lt{display:flex;align-items:baseline;gap:12px}.nc .lt b{font-size:3.6rem;font-weight:800;line-height:1}.nc .lt span{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.nc h3{font-size:1.2rem;margin:14px 0 8px;color:#fff}.nc p{opacity:.88;font-size:.97rem;line-height:1.7}
+@media(max-width:900px){.ncn{grid-template-columns:1fr}.nc+.nc{border-left:0;border-top:1px solid rgba(255,255,255,.18)}.nc{padding:26px 24px}}
 </style>
 </head>
 <body>
@@ -582,11 +627,14 @@ html[lang=th] .stats .big{font-size:clamp(1.8rem,3.7vw,3.3rem);line-height:1.2}
 
 <section class="pad" id="process"><i class="orb o3" data-par="-70"></i><div class="wrap">
   <div class="head"><span class="badge rv" data-en="Process">ขั้นตอน</span><h2 data-en="How clearance works">ขั้นตอนพิธีการของเรา</h2></div>
-  <div class="steps"><div class="step rv d0"><div class="n">01</div><h3 data-en="Prepare documents">เตรียมเอกสาร</h3><p data-en="Check trade documents and cargo details from the very start.">ตรวจสอบเอกสารการค้าและรายละเอียดสินค้าตั้งแต่ต้นทาง</p></div><div class="step rv d1"><div class="n">02</div><h3 data-en="Declare in the customs system">สำแดงข้อมูลในระบบศุลกากร</h3><p data-en="Submit accurate information through the customs system.">ยื่นข้อมูลผ่านระบบศุลกากรอย่างถูกต้องและเป็นระบบ</p></div><div class="step rv d2"><div class="n">03</div><h3 data-en="Cargo release">ตรวจปล่อยสินค้า</h3><p data-en="Follow the status and solve border issues in time.">ติดตามสถานะและแก้ไขปัญหาหน้าด่านอย่างทันท่วงที</p></div><div class="step rv d3"><div class="n">04</div><h3 data-en="Onward transport">ประสานงานขนส่งปลายทาง</h3><p data-en="Hand over to the next leg of transport without a gap.">ส่งต่อสินค้าไปยังปลายทางอย่างต่อเนื่อง</p></div></div>
+  <div class="cyc"><div class="ring"><svg viewBox="0 0 400 400" aria-hidden="true"><path class="trk" d="M200 50A150 150 0 1 1 50 200"/><path class="pg" id="rpg" d="M200 50A150 150 0 1 1 50 200"/></svg><div class="rc"><small data-en="Step">ขั้นตอน</small><b id="rnum">01</b><i>/ 04</i></div><button type="button" class="nd" style="left:50%;top:12.5%" aria-label="01">01</button><button type="button" class="nd" style="left:87.5%;top:50%" aria-label="02">02</button><button type="button" class="nd" style="left:50%;top:87.5%" aria-label="03">03</button><button type="button" class="nd" style="left:12.5%;top:50%" aria-label="04">04</button></div><p class="rh" data-en="Tap a number to see each step.">แตะตัวเลขเพื่อดูแต่ละขั้นตอน</p><div class="crs rv"><div class="cr"><div class="n">01</div><div><h3 data-en="Prepare documents">เตรียมเอกสาร</h3><p data-en="Check trade documents and cargo details from the very start.">ตรวจสอบเอกสารการค้าและรายละเอียดสินค้าตั้งแต่ต้นทาง</p></div></div><div class="cr"><div class="n">02</div><div><h3 data-en="Declare in the customs system">สำแดงข้อมูลในระบบศุลกากร</h3><p data-en="Submit accurate information through the customs system.">ยื่นข้อมูลผ่านระบบศุลกากรอย่างถูกต้องและเป็นระบบ</p></div></div><div class="cr"><div class="n">03</div><div><h3 data-en="Cargo release">ตรวจปล่อยสินค้า</h3><p data-en="Follow the status and solve border issues in time.">ติดตามสถานะและแก้ไขปัญหาหน้าด่านอย่างทันท่วงที</p></div></div><div class="cr"><div class="n">04</div><div><h3 data-en="Onward transport">ประสานงานขนส่งปลายทาง</h3><p data-en="Hand over to the next leg of transport without a gap.">ส่งต่อสินค้าไปยังปลายทางอย่างต่อเนื่อง</p></div></div></div></div>
 </div></section>
 
+<section class="pad" id="customs"><div class="wrap"><div class="head"><span class="badge rv" data-en="Thai customs">พิธีการศุลกากรไทย</span><h2 data-en="What to know before cargo reaches Thai customs">ก่อนสินค้าถึงด่านศุลกากรไทย ควรรู้อะไร</h2><p class="rv" data-en="Tap a container to open or close it.">แตะตู้คอนเทนเนอร์เพื่อเปิดหรือปิด</p></div>
+<div class="cx"><div class="ct" style="--c:#0f64a8" role="button" tabindex="0" aria-expanded="false"><div class="ci"><b data-en="Filed via e-Customs">ยื่นผ่าน e-Customs</b><p data-en="The importer or an authorized customs broker files electronically through e-Customs and the National Single Window, matched against the carrier’s manifest.">ผู้นำเข้าหรือชิปปิ้งที่ได้รับมอบอำนาจ ยื่นข้อมูลทางอิเล็กทรอนิกส์ผ่านระบบ e-Customs และ National Single Window ตามข้อมูลใบตราส่งของสายเรือหรือสายการบิน</p></div><div class="cd"><i class="dl"></i><i class="dr"></i></div><div class="cl" aria-hidden="true"><small>NCNU 100101 0</small><span>01</span><strong data-en="Filed via e-Customs">ยื่นผ่าน e-Customs</strong></div></div><div class="ct" style="--c:#1f86d6" role="button" tabindex="0" aria-expanded="false"><div class="ci"><b data-en="Green line / red line">สายเขียว / สายแดง</b><p data-en="After filing, the system sends the shipment to a quick check (green line) or a document check and physical inspection (red line). Accurate documents help avoid delays.">หลังยื่นข้อมูล ระบบจะส่งสินค้าไปตรวจแบบรวดเร็ว (สายเขียว) หรือตรวจเอกสารและตรวจสินค้าจริง (สายแดง) เอกสารที่ถูกต้องช่วยลดความล่าช้า</p></div><div class="cd"><i class="dl"></i><i class="dr"></i></div><div class="cl" aria-hidden="true"><small>NCNU 100202 0</small><span>02</span><strong data-en="Green line / red line">สายเขียว / สายแดง</strong></div></div><div class="ct" style="--c:#5f7480" role="button" tabindex="0" aria-expanded="false"><div class="ci"><b data-en="Duty and 7% VAT">อากรและ VAT 7%</b><p data-en="Duty depends on the HS code and origin. VAT of 7% (the reduced rate, extended to 30 September 2027) is calculated on CIF plus duty and other taxes, and paid before release.">อากรขึ้นกับพิกัด HS และแหล่งกำเนิด ส่วน VAT 7% (อัตราลดที่ขยายถึง 30 ก.ย. 2570) คิดจากราคา CIF + อากร + ภาษีอื่น และต้องชำระก่อนปล่อยสินค้า</p></div><div class="cd"><i class="dl"></i><i class="dr"></i></div><div class="cl" aria-hidden="true"><small>NCNU 100303 0</small><span>03</span><strong data-en="Duty and 7% VAT">อากรและ VAT 7%</strong></div></div><div class="ct" style="--c:#053b63" role="button" tabindex="0" aria-expanded="false"><div class="ci"><b data-en="Low-value goods">สินค้ามูลค่าต่ำ</b><p data-en="Since 1 January 2026, goods imported into Thailand valued from 1 baht are subject to duty and 7% VAT. The old exemption for goods up to 1,500 baht has ended.">ตั้งแต่ 1 ม.ค. 2569 สินค้านำเข้ามูลค่าตั้งแต่ 1 บาท ต้องเสียอากรและ VAT 7% สิทธิยกเว้นเดิมสำหรับสินค้าไม่เกิน 1,500 บาทสิ้นสุดแล้ว</p></div><div class="cd"><i class="dl"></i><i class="dr"></i></div><div class="cl" aria-hidden="true"><small>NCNU 100404 0</small><span>04</span><strong data-en="Low-value goods">สินค้ามูลค่าต่ำ</strong></div></div></div><p class="cnote" data-en="General information as of December 2026. Rules and rates change, so we confirm them for your actual goods and route.">ข้อมูลทั่วไป ณ เดือนธันวาคม 2569 กฎและอัตราอาจเปลี่ยนแปลง เราจะยืนยันให้ตามสินค้าและเส้นทางจริงของคุณ</p></div></section>
 <section class="pad" id="why"><div class="wrap">
   <div class="head"><span class="badge rv" data-en="Why NCN">ทำไมต้อง NCN</span><h2 data-en="Careful work, fewer border problems">ทำงานรัดกุม ลดปัญหาหน้าด่าน</h2></div>
+  <div class="ncn"><article class="nc rv d0"><div class="lt"><b>N</b><span>Navigation</span></div><h3 data-en="Navigating to success">นำทางสู่ความสำเร็จ</h3><p data-en="Expertise across every transport route and customs regulation. We plan routes and documents precisely, so you never worry about cargo held at the border.">เชี่ยวชาญทุกเส้นทางการขนส่งและกฎระเบียบศุลกากร วางแผนเส้นทางและเอกสารอย่างแม่นยำ หมดกังวลเรื่องสินค้าติดด่าน</p></article><article class="nc rv d1"><div class="lt"><b>C</b><span>Comprehensive</span></div><h3 data-en="All-in-one service">ครบวงจรในที่เดียว</h3><p data-en="Full coverage across air, land and sea transport, import and export customs clearance, transit, and Free Zones.">ดูแลครอบคลุมทุกมิติ ทั้งขนส่งทางอากาศ ทางบก ทางเรือ พิธีการนำเข้า-ส่งออก ผ่านแดน และเขตปลอดอากร (Free Zone)</p></article><article class="nc rv d2"><div class="lt"><b>N</b><span>Network</span></div><h3 data-en="A strong network">เครือข่ายที่แข็งแกร่ง</h3><p data-en="Smooth, fast and punctual connections to every destination, through a wide network of logistics partners.">เชื่อมต่อทุกจุดหมายปลายทางได้อย่างราบรื่น รวดเร็ว และตรงต่อเวลา ด้วยพันธมิตรด้านโลจิสติกส์ที่ครอบคลุม</p></article></div>
   <div class="why">
     <article class="wy rv d0"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 14 2 2 4-4"/></svg></div><h3 data-en="Documents checked from the origin">ตรวจเอกสารตั้งแต่ต้นทาง</h3><p data-en="Errors are caught before the cargo reaches customs, not at the border.">พบข้อผิดพลาดก่อนสินค้าถึงศุลกากร ไม่ใช่ที่หน้าด่าน</p></article>
     <article class="wy rv d1"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="M12 8v4"/><path d="M12 15.5v.01"/></svg></div><h3 data-en="Risks analyzed in advance">วิเคราะห์ความเสี่ยงล่วงหน้า</h3><p data-en="HS code, tax privileges and legal requirements are checked before you ship.">ตรวจพิกัด HS Code สิทธิประโยชน์ทางภาษี และข้อกำหนดทางกฎหมายก่อนส่งจริง</p></article>
@@ -1054,6 +1102,11 @@ ctx.beginPath();ctx.arc(cx,cy,R-.8,-2.4,-.3);ctx.strokeStyle='rgba(255,255,255,.
 ctx.strokeStyle='rgba(15,100,168,.8)';ctx.lineWidth=Math.max(1,1.15*uv);
 A.forEach(function(pts,ai){var pg=rm?1:cl((t-(1+ai*.12))/1.1),m=Math.floor(pg*56),prev=null;ctx.beginPath();
 for(var i=0;i<=m;i++){var p=pr(pts[i],vl),ok=p[2]>0||p[0]*p[0]+p[1]*p[1]>1,X=cx+R*p[0],Y=cy-R*p[1];if(ok&&prev)ctx.lineTo(X,Y);else if(ok)ctx.moveTo(X,Y);prev=ok}ctx.stroke()});
+if(!rm&&t>=4){var tp=(t-4)%10;ctx.lineCap='round';ctx.lineWidth=Math.max(1.6,2.4*uv);ctx.strokeStyle='#1f86d6';
+A.forEach(function(pts,ai){var u=(tp-ai*.12)/1.8;if(u<=0||u>=1)return;u=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;var hd=Math.floor(u*56),tl=14,j,pa=null,hx=null;
+for(j=0;j<tl;j++){var ix=hd-j;if(ix<0)break;var p=pr(pts[ix],vl),ok=p[2]>0||p[0]*p[0]+p[1]*p[1]>1,X=cx+R*p[0],Y=cy-R*p[1];if(!ok){pa=null;continue}if(j==0)hx=[X,Y];if(pa){ctx.globalAlpha=ga*(1-j/tl);ctx.beginPath();ctx.moveTo(pa[0],pa[1]);ctx.lineTo(X,Y);ctx.stroke()}pa=[X,Y]}
+if(hx){ctx.globalAlpha=ga;ctx.beginPath();ctx.arc(hx[0],hx[1],Math.max(2.2,3.2*uv),0,7);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=1.5;ctx.stroke();ctx.lineWidth=Math.max(1.6,2.4*uv)}});
+ctx.lineCap='butt';ctx.globalAlpha=ga}
 var fs=port?Math.max(9.5,12.5*uv):12.5*uv;ctx.font='500 '+fs+'px ui-monospace,Menlo,monospace';ctx.textAlign='center';try{ctx.letterSpacing='.05em'}catch(e){}
 C.forEach(function(c,i){var p=pr(c.v,vl);if(p[2]<=0)return;var al=cl(p[2]*5)*(rm?1:cl((t-(.8+i*.16))/.6))*ga;if(al<=0)return;var X=cx+R*p[0],Y=cy-R*p[1],pr_=Math.max(3,4.6*uv);ctx.globalAlpha=al;
 ctx.beginPath();ctx.arc(X,Y,pr_,0,7);ctx.fillStyle='#0f64a8';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#fff';ctx.stroke();ctx.fillStyle='#0a2f52';ctx.fillText(c.n,X,Y-pr_-.55*fs)});
@@ -1092,6 +1145,19 @@ seen($$('#sbig'),function(h){[].slice.call(h.children).forEach(function(s,i){gli
 seen($$('.nums li'),function(li){show(li);var n=li.querySelector('.n');glitch(n,60);count(n)});
 setTimeout(function(){$$('.stats .ph,.stats .intro,.nums li').forEach(show);$$('#sbig span,.nums .n').forEach(function(e){e.style.opacity=1})},7000);
 })();
+</script>
+<script>
+(function(){var rm=matchMedia('(prefers-reduced-motion:reduce)').matches,cs=[].slice.call(document.querySelectorAll('.ct'));
+function set(c,o){c.classList.toggle('open',o);c.setAttribute('aria-expanded',o)}
+cs.forEach(function(c){c.addEventListener('click',function(){set(c,!c.classList.contains('open'))});c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}})});
+if(rm||!('IntersectionObserver' in window)){cs.forEach(function(c){set(c,true)});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=cs.indexOf(e.target);setTimeout(function(){set(e.target,true)},i*160+200);io.unobserve(e.target)}})},{threshold:.4});cs.forEach(function(c){io.observe(c)});
+})();
+</script>
+<script>
+(function(){var rows=[].slice.call(document.querySelectorAll('.cr')),nds=[].slice.call(document.querySelectorAll('.nd')),pg=document.getElementById('rpg'),num=document.getElementById('rnum');if(!pg)return;
+function setA(i){rows.forEach(function(r,k){r.classList.toggle('on',k===i)});nds.forEach(function(n,k){n.classList.toggle('on',k===i);n.classList.toggle('done',k<i);n.setAttribute('aria-pressed',k===i)});pg.style.strokeDashoffset=707*(1-i/3);num.textContent='0'+(i+1)}
+nds.forEach(function(n,k){n.addEventListener('click',function(){setA(k)})});setA(0)})();
 </script>
 </body>
 </html>
